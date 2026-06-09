@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState, useEffect } from 'react';
+import QRCode from 'qrcode';
 
 const RATIOS = {
   '2:3': 2 / 3,
@@ -31,6 +32,7 @@ export default function BoothPage() {
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [aiError, setAiError] = useState(null);
+  const [qrImage, setQrImage] = useState(null);
 
   useEffect(() => {
     async function startCamera() {
@@ -97,6 +99,7 @@ export default function BoothPage() {
     setPhoto(null);
     setResult(null);
     setAiError(null);
+    setQrImage(null);
   }
 
   async function prosesAI() {
@@ -104,6 +107,7 @@ export default function BoothPage() {
     setLoading(true);
     setAiError(null);
     setResult(null);
+    setQrImage(null);
     try {
       const res = await fetch('/api/render', {
         method: 'POST',
@@ -112,7 +116,11 @@ export default function BoothPage() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Gagal memproses');
-      setResult(data.url);
+
+      setResult(data.hasilUrl);
+      const downloadUrl = `${window.location.origin}/download/${data.sessionId}`;
+      const qr = await QRCode.toDataURL(downloadUrl, { width: 240, margin: 1 });
+      setQrImage(qr);
     } catch (e) {
       setAiError(e.message);
     } finally {
@@ -235,9 +243,17 @@ export default function BoothPage() {
       )}
 
       {result && (
-        <button onClick={reset} className="px-8 py-3 bg-neutral-700 rounded-full text-lg">
-          Foto Lagi
-        </button>
+        <div className="flex flex-col items-center gap-4">
+          {qrImage && (
+            <div className="flex flex-col items-center gap-2">
+              <p className="text-sm text-neutral-400">Scan untuk download foto</p>
+              <img src={qrImage} alt="QR download" className="rounded-lg bg-white p-2" />
+            </div>
+          )}
+          <button onClick={reset} className="px-8 py-3 bg-neutral-700 rounded-full text-lg">
+            Foto Lagi
+          </button>
+        </div>
       )}
 
       <canvas ref={canvasRef} className="hidden" />
