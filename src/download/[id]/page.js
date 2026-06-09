@@ -34,9 +34,9 @@ export default async function DownloadPage({ params }) {
           
             href={foto.foto_hasil + '?download=hasil-ai.jpg'}
             className="px-4 py-3 bg-blue-600 rounded-lg text-center font-semibold"
-          >
+            
             Download Hasil AI
-          </a>
+          
         </div>
 
         <div className="flex flex-col gap-2">
@@ -45,9 +45,9 @@ export default async function DownloadPage({ params }) {
           
             href={foto.foto_asli + '?download=asli.jpg'}
             className="px-4 py-3 bg-neutral-700 rounded-lg text-center"
-          >
+          
             Download Asli
-          </a>
+          
         </div>
       </div>
     </div>

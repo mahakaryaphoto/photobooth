@@ -27,7 +27,14 @@ export async function POST(req) {
 
     // 1) Render AI
     const model = MODELS[mode] || MODELS.standard;
-    const output = await replicate.run(model, { input: { prompt, input_image: image } });
+    const output = await replicate.run(model, {
+      input: {
+        prompt,
+        input_image: image,
+        aspect_ratio: 'match_input_image',
+        prompt_upsampling: false,
+      },
+    });
 
     let resultUrl;
     if (Array.isArray(output)) resultUrl = typeof output[0] === 'string' ? output[0] : output[0].url();

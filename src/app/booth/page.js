@@ -11,10 +11,10 @@ const RATIOS = {
 };
 
 const CONCEPTS = [
-  { nama: 'Cyberpunk', prompt: 'Transform into a cyberpunk neon portrait, keep the same face and identity, futuristic city background' },
-  { nama: 'Cat Air', prompt: 'Turn this into a soft watercolor painting, keep the same face and identity' },
-  { nama: 'Kartun 90an', prompt: 'Make this a 90s cartoon style, keep the same face and identity' },
-  { nama: 'Studio Elegan', prompt: 'Elegant studio portrait with dramatic cinematic lighting, keep the same face and identity' },
+  { nama: 'Studio Elegan', prompt: 'Keep the exact same face, facial features, and identity of the person. Only change the lighting and background to an elegant studio portrait with soft dramatic lighting. Do not alter the face.' },
+  { nama: 'Latar Pantai', prompt: 'Keep the exact same face and person. Only replace the background with a beautiful beach at sunset. Do not change the face or body pose.' },
+  { nama: 'Cat Air', prompt: 'Apply a soft watercolor painting style to the image while keeping the same face and making the facial features clearly recognizable. Do not change the identity.' },
+  { nama: 'Cyberpunk', prompt: 'Keep the same face and identity. Change the style and background to cyberpunk neon with a futuristic city at night, but keep the facial features realistic and recognizable.' },
 ];
 
 export default function BoothPage() {
